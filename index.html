@@ -149,6 +149,7 @@ textarea{min-height:90px;resize:vertical}
 .total small{color:var(--muted)}
 form .btn{grid-column:1/-1}
 .formnote{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center}
+.dnote{grid-column:1/-1;margin:-6px 0 0;font-size:14px;color:var(--muted)}
 .copied{grid-column:1/-1;display:none;background:var(--paper);border-radius:12px;padding:14px 16px;font-size:15px}.copied.ok{background:#e4efdf;color:#24481f}.copied.err{background:#f7e3d6;color:#6b2a0c}
 @media(max-width:860px){.order{grid-template-columns:1fr}}
 @media(max-width:520px){form{grid-template-columns:1fr;padding:20px}}
@@ -179,7 +180,7 @@ details p{color:var(--muted);margin-top:10px;max-width:46em}
 .addrow label{flex:1 1 220px}
 .sum{background:var(--ink);color:var(--paper);border-radius:20px;padding:22px 24px;margin-top:8px}
 .sum .ln{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;color:rgba(244,240,230,.78)}
-.sum .ln.t{border-top:1px solid rgba(244,240,230,.16);margin-top:8px;padding-top:12px;color:var(--paper);font-size:18px;font-weight:700}
+.sum .ln.t{align-items:center;color:var(--paper);font-size:18px;font-weight:700}
 .sum .ln.t span:last-child{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--lemon)}
 .sum .hint{font-size:13px;color:rgba(244,240,230,.55);margin-top:10px}
 form h3.full{grid-column:1/-1;font-size:26px}
@@ -210,7 +211,7 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
     <nav aria-label="Asosiy">
       <a href="#qanday">Qanday ishlaydi</a>
       <a href="#toplamlar">To'plamlar</a>
-      <a href="#yetkazish">Yetkazish</a>
+      <a href="#savatcha">Savatcha</a>
       <a href="#qoshimcha">Detallar</a>
       <a href="#savollar">Savollar</a>
     </nav>
@@ -316,19 +317,6 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
   </div>
 </section>
 
-<section class="dark" id="yetkazish" aria-labelledby="h-del">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="h-del">Yetkazib berish</h2>
-      <p>Qo'qonda o'zimiz, viloyatlarga kuryer xizmati orqali.</p>
-    </div>
-    <div class="deliv">
-      <div><b>Bepul</b><h3>Qo'qon shahri ichida</h3><p>O'zimiz olib boramiz. Vaqtini telefon orqali kelishamiz.</p></div>
-      <div><b>~33 000 so'm</b><h3>Butun O'zbekiston</h3><p><a href="https://chopar.uz" rel="noopener" style="color:var(--lemon)">Chopar Express</a> orqali uyingizgacha yoki filialgacha. Yetkazish narxini qabul qilganda xaridor o'zi to'laydi. Narx bitta qutiga taxminiy.</p></div>
-      <div><b>Qadoq</b><h3>Har panelga alohida quti</h3><p>Panel va detallar pufakchali plyonkaga o'ralib, logotipli qutida jo'natiladi. Qadoq narxi to'plam ichida.</p></div>
-    </div>
-  </div>
-</section>
 
 <section id="savatcha" aria-labelledby="h-order">
   <div class="wrap order">
@@ -336,8 +324,8 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
       <h2 id="h-order">Savatcha</h2>
       <div id="cart"></div>
       <div class="addrow">
-        <label>Qo'shimcha panel
-          <select id="c-plate-mount"><option value="devor">Devorga (4 ta mahkamlagich bilan)</option><option value="stol">Stolga (2 ta oyoq bilan)</option></select>
+        <label><span>Qo'shimcha panel · <span id="platep"></span></span>
+          <select id="c-plate-mount"><option value="devor">Devorga, mahkamlagichlari bilan</option><option value="stol">Stolga, oyoqlari bilan</option></select>
         </label>
         <button type="button" class="btn btn-ghost-ink" id="c-plate-add">+ Panel qo'shish</button>
       </div>
@@ -352,8 +340,9 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
         <input id="f-phone" type="tel" placeholder="+998 90 123 45 67" autocomplete="tel" required>
       </label>
       <label class="full">Yetkazish
-        <select id="f-deliv"><option value="qoqon">Qo'qon shahri ichida (bepul)</option><option value="chopar">Boshqa shahar: Chopar Express (xaridor to'laydi)</option></select>
+        <select id="f-deliv"><option value="qoqon">Qo'qon shahri ichida (bepul)</option><option value="chopar">Boshqa shahar: Chopar Express</option></select>
       </label>
+      <p class="dnote full" id="dnote"></p>
       <label class="full" id="f-city-l">Shahar / tuman va manzil
         <input id="f-city" type="text" autocomplete="street-address">
       </label>
@@ -361,8 +350,7 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
         <textarea id="f-note" placeholder="Qulay vaqt va h.k."></textarea>
       </label>
       <div class="total"><small>To'lov jami</small><b id="f-total">0 so'm</b></div>
-      <p class="formnote" id="f-delnote"></p>
-      <button class="btn btn-ink" type="submit" id="f-send">Buyurtma berish</button>
+            <button class="btn btn-ink" type="submit" id="f-send">Buyurtma berish</button>
       <div class="copied" id="copied" role="status" aria-live="polite"></div>
       <p class="formnote">Hozircha buyurtmalar faqat qora rang uchun qabul qilinadi. Devorga o'rnatish uchun dyubel va shuruplar to'plamga kirmaydi.</p>
     </form>
@@ -404,7 +392,6 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const P={cup:18000,phone:28000,hook:3000,shelf:15000,box:7000,tray:35000,foot:5000,holder:2000,plate:22000};
 const PACK_BOX=11000;   /* har bir qo'shimcha panel uchun alohida quti + plyonka + skotch */
 const PACK_SMALL=5000;  /* panelsiz, faqat detal olinganda */
-const CHOPAR=33000;     /* bitta quti uchun taxminiy, xaridor to'laydi */
 const M={
   cup:{n:'Stakan ushlagich',d:'Kofe, choy, ruchkalar uchun'},
   phone:{n:'Telefon ushlagich',d:'Zaryadka kabeli uchun ochiq'},
@@ -433,7 +420,7 @@ const ICON={
   foot:'<rect x="8" y="16" width="28" height="8" rx="2" fill="#141716"/><path d="M12 24v12M32 24v12" stroke="#141716" stroke-width="4" stroke-linecap="round"/>',
   holder:'<rect x="6" y="10" width="32" height="6" rx="2" fill="#141716"/><rect x="18" y="16" width="8" height="16" rx="2" fill="#141716"/><circle cx="22" cy="36" r="3" fill="#F2C230"/>'
 };
-const st={color:'qora',mount:'devor'};
+const st={color:'qora',mount:'devor'};const km={};
 
 /* chizma: rasmi yo'q to'plamlar uchun */
 function board(k,c){
@@ -460,32 +447,34 @@ let cart={kits:{},parts:{},plates:{devor:0,stol:0}};
 try{const c=JSON.parse(localStorage.getItem('limonart-cart'));if(c&&c.kits)cart=Object.assign(cart,c);}catch(_){}
 const save=()=>{try{localStorage.setItem('limonart-cart',JSON.stringify(cart))}catch(_){}};
 
+const plateUnit=m=>P.plate+(m==='devor'?4*P.holder:2*P.foot);
 function calc(){
-  const L=[];let goods=0,boxes=0,kitsN=0;
+  const L=[];let sum=0,kitsN=0,parts=0,plates=0;
   for(const key in cart.kits){const q=cart.kits[key];if(!q)continue;const [id,mount]=key.split('|'),k=K.find(x=>x.id===id);
-    L.push({key,type:'kit',n:k.n,sub:`${mount==='devor'?'Devorga':'Stolga'} · panel, detallar va qadoq ichida`,q,unit:k.p,sum:k.p*q,mount,id});goods+=k.p*q;boxes+=q;kitsN+=q;}
-  for(const t in cart.parts){const q=cart.parts[t];if(!q)continue;L.push({key:t,type:'part',n:M[t].n,sub:fmt(P[t])+' dona',q,unit:P[t],sum:P[t]*q});goods+=P[t]*q;}
-  let plateSum=0,mountSum=0,plateN=0;
-  for(const m of ['devor','stol']){const q=cart.plates[m];if(!q)continue;plateN+=q;
-    const mt=m==='devor'?4*P.holder:2*P.foot;
-    L.push({key:m,type:'plate',n:`Qo'shimcha panel 28×28`,sub:m==='devor'?`Devorga: + 4 ta mahkamlagich (${fmt(4*P.holder)})`:`Stolga: + 2 ta oyoq (${fmt(2*P.foot)})`,q,unit:P.plate+mt,sum:(P.plate+mt)*q});
-    plateSum+=P.plate*q;mountSum+=mt*q;boxes+=q;}
-  goods+=plateSum+mountSum;
-  const extraPack=plateN*PACK_BOX+(boxes===0&&goods>0?PACK_SMALL:0);
-  const shipBoxes=Math.max(boxes,goods>0?1:0);
-  return {L,goods,plateSum,mountSum,extraPack,plateN,total:goods+extraPack,shipBoxes,kitsN,count:L.reduce((a,x)=>a+x.q,0)};
+    L.push({key,type:'kit',n:k.n,sub:mount==='devor'?'Devorga':'Stolga',q,sum:k.p*q,mount});sum+=k.p*q;kitsN+=q;}
+  for(const t in cart.parts){const q=cart.parts[t];if(!q)continue;L.push({key:t,type:'part',n:M[t].n,sub:'',q,sum:P[t]*q});sum+=P[t]*q;parts+=q;}
+  for(const m of ['devor','stol']){const q=cart.plates[m];if(!q)continue;
+    L.push({key:m,type:'plate',n:"Qo'shimcha panel 28×28",sub:m==='devor'?"Devorga, mahkamlagichlari bilan":"Stolga, oyoqlari bilan",q,sum:plateUnit(m)*q});sum+=plateUnit(m)*q;plates+=q;}
+  /* qadoq mijozga alohida ko'rsatilmaydi, detal narxlariga bo'lib qo'shiladi:
+     qo'shimcha panellar 20 tagacha bitta qutiga, alohida detallar ~8 tadan bitta qutiga */
+  const plateBoxes=Math.ceil(plates/20),partBoxes=Math.ceil(parts/8);
+  const platePack=plateBoxes*PACK_BOX,partPack=(!kitsN&&!plates&&parts&&parts<=3)?PACK_SMALL:partBoxes*PACK_BOX;
+  const spread=(type,amt,n)=>{if(!amt)return;let left=amt;const ls=L.filter(x=>x.type===type);
+    ls.forEach((x,i)=>{const add=i===ls.length-1?left:Math.round(amt*x.q/n/1000)*1000;x.sum+=add;left-=add;});};
+  const pack=platePack+partPack;sum+=pack;
+  const boxes=kitsN+plateBoxes+partBoxes;
+  return {L,sum,pack,total:sum,boxes,count:L.reduce((a,x)=>a+x.q,0)};
 }
-
 function renderKits(){
   $('kits').innerHTML=K.map(k=>{
-    const src=k.img&&k.img[st.mount]?k.img[st.mount](st.color):null;
+    const mt=km[k.id]||st.mount,src=k.img&&k.img[mt]?k.img[mt](st.color):null;
     const pic=src?`<img src="${src}" alt="${k.n}, ${st.color} rang" width="1000" height="1000">`:board(k,st.color);
     const note=st.color==='oq'?"Oq rang: buyurtma tez orada ochiladi":(src?(k.note||''):"Chizma: haqiqiy rasm tez orada");
     return `<article class="kit"><div class="pic">${pic}${note?`<span class="note">${note}</span>`:''}</div>
     <div class="body"><div class="top"><div><h3>${k.n}</h3><p>${k.d}</p></div>
     <div class="price"><b>${fmt(k.p).replace(" so'm","")}</b><small>so'm</small></div></div>
     <ul class="chips">${k.m.map(([t,q])=>`<li>${q>1?q+' × ':''}${M[t].n}</li>`).join('')}<li>Metall panel 28×28</li><li>4 ta devor mahkamlagich yoki 2 ta stol oyog'i</li></ul>
-    <div class="acts"><select aria-label="${k.n} varianti" data-kmount="${k.id}"><option value="devor"${st.mount==='devor'?' selected':''}>Devorga</option><option value="stol"${st.mount==='stol'?' selected':''}>Stolga</option></select>
+    <div class="acts"><select aria-label="${k.n} varianti" data-kmount="${k.id}"><option value="devor"${mt==='devor'?' selected':''}>Devorga</option><option value="stol"${mt==='stol'?' selected':''}>Stolga</option></select>
     <button type="button" class="btn btn-lemon" data-addkit="${k.id}">Savatchaga qo'shish</button></div></div></article>`}).join('');
 }
 function renderMods(){
@@ -497,17 +486,11 @@ function renderCart(){
   $('cart').innerHTML=c.L.length?c.L.map(x=>`<div class="citem"><div><b>${esc(x.n)}</b><small>${esc(x.sub)}</small></div>
     <div class="r"><span class="qty"><button type="button" data-dec="${x.type}|${x.key}" aria-label="Kamaytirish">−</button><span>${x.q}</span><button type="button" data-inc="${x.type}|${x.key}" aria-label="Ko'paytirish">+</button></span><span class="pr">${fmt(x.sum)}</span></div></div>`).join('')
     :`<div class="empty">Savatcha bo'sh. Yuqoridan to'plam tanlang yoki alohida detallarni qo'shing.</div>`;
-  const kitsSum=c.L.filter(x=>x.type==='kit').reduce((a,x)=>a+x.sum,0),partsSum=c.L.filter(x=>x.type==='part').reduce((a,x)=>a+x.sum,0);
   const chopar=$('f-deliv').value==='chopar';
-  const ln=(a,b)=>`<div class="ln"><span>${a}</span><span>${b}</span></div>`;
-  $('sum').innerHTML=(kitsSum?ln("To'plamlar",fmt(kitsSum)):'')+(partsSum?ln("Qo'shimcha detallar",fmt(partsSum)):'')+
-    (c.plateN?ln(`Qo'shimcha panellar (${c.plateN} ta)`,fmt(c.plateSum)):'')+(c.mountSum?ln("Panel mahkamlagichlari / oyoqlari",fmt(c.mountSum)):'')+
-    (c.extraPack?ln(c.plateN?`Qo'shimcha qadoq (${c.plateN} ta quti)`:'Qadoq',fmt(c.extraPack)):'')+
-    ln('Yetkazish',chopar?(c.total?`~${fmt(CHOPAR*c.shipBoxes)}, kuryerga`:'—'):'Bepul')+
-    `<div class="ln t"><span>Jami</span><span>${fmt(c.total)}</span></div>`+
-    `<p class="hint">${c.kitsN?"To'plam narxiga panel, mahkamlagich va qadoq kiradi. ":''}${chopar?`Chopar Express narxi taxminiy (${c.shipBoxes} ta quti), uni qabul qilganda xaridor to'laydi.`:"Qo'qon ichida yetkazish bepul."}</p>`;
+  $('sum').innerHTML=`<div class="ln t"><span>Jami${c.pack?'<small style="display:block;font-weight:400;font-size:13px;color:rgba(244,240,230,.6)">qadoq bilan</small>':''}</span><span>${fmt(c.total)}</span></div>`;
   $('f-total').textContent=fmt(c.total);
-  $('f-delnote').textContent=chopar&&c.total?`+ yetkazish ~${fmt(CHOPAR*c.shipBoxes)} (Chopar Express, alohida to'lanadi)`:'';
+  $('dnote').textContent=chopar?"Buyurtma tayyor bo'lgach, Chopar Express orqali uyingizgacha yuboramiz. Yetkazish narxi (taxminan 33 000 so'm) qabul qilganda kuryerga to'lanadi.":"Qo'qon shahri ichida o'zimiz bepul olib boramiz.";
+  $('platep').textContent=fmt(plateUnit($('c-plate-mount').value));
   $('hcount').textContent=c.count;$('fabsum').textContent=fmt(c.total);
   $('fab').classList.toggle('on',c.count>0);
   save();
@@ -529,12 +512,14 @@ document.addEventListener('click',e=>{
   const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
   if(inc||dec){const v=(inc||dec).dataset[inc?'inc':'dec'],i=v.indexOf('|');bump(v.slice(0,i),v.slice(i+1),inc?1:-1);}
 });
+document.addEventListener('change',e=>{const sel=e.target.closest('[data-kmount]');if(sel){km[sel.dataset.kmount]=sel.value;renderKits();}});
 $('c-plate-add').addEventListener('click',e=>{bump('plate',$('c-plate-mount').value,1);flash(e.currentTarget);});
 $('f-deliv').addEventListener('change',()=>{$('f-city').placeholder=$('f-deliv').value==='chopar'?'Masalan: Toshkent, Chilonzor 12-mavze':"Qo'qon, ko'cha va uy";renderCart();});
 $('f-city').placeholder="Qo'qon, ko'cha va uy";
+$('c-plate-mount').addEventListener('change',renderCart);
 
 const segs=(attr,key)=>document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.addEventListener('click',()=>{
-  st[key]=b.dataset[attr];
+  st[key]=b.dataset[attr];if(key==='mount')for(const k in km)delete km[k];
   document.querySelectorAll(`[data-${attr}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
   renderKits();
 }));
@@ -543,10 +528,10 @@ segs('color','color');segs('mount','mount');
 function orderText(){
   const c=calc(),chopar=$('f-deliv').value==='chopar';
   return ["Yangi buyurtma (limonart.uz)",...c.L.map(x=>`• ${x.n}${x.type==='kit'?` (${x.mount==='devor'?'devorga':'stolga'})`:x.type==='plate'?` (${x.key==='devor'?'devorga, +4 mahkamlagich':'stolga, +2 oyoq'})`:''} × ${x.q} = ${fmt(x.sum)}`),
-    c.extraPack?`• Qo'shimcha qadoq = ${fmt(c.extraPack)}`:'',
+    c.pack?`• Qadoq (ichki hisob) = ${fmt(c.pack)}, qutilar: ${c.boxes}`:'',
     "Rang: Qora",
     `Jami: ${fmt(c.total)}`,
-    `Yetkazish: ${chopar?`Chopar Express (~${fmt(CHOPAR*c.shipBoxes)}, xaridor to'laydi)`:"Qo'qon ichida, bepul"}`,
+    `Yetkazish: ${chopar?"Chopar Express (xaridor to'laydi)":"Qo'qon ichida, bepul"}`,
     `Manzil: ${$('f-city').value||'-'}`,`Ism: ${$('f-name').value}`,`Telefon: ${$('f-phone').value}`,
     $('f-note').value&&`Izoh: ${$('f-note').value}`].filter(Boolean).join('\n');
 }
