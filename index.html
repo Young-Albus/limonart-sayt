@@ -309,10 +309,10 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
     <div class="gal" id="gal" tabindex="0" aria-label="Rasmlar galereyasi">
       <img src="img/qora1.webp" alt="Qora panel, kofe to'plami" width="720" height="1280">
       <img src="img/oq1.webp" alt="Oq panel, kofe to'plami" width="720" height="1280">
-      <img src="img/qora5.webp" alt="Qora panel, telefon ushlagich va lotok" width="720" height="1280">
-      <img src="img/oq5.webp" alt="Oq panel, telefon ushlagich va lotok" width="720" height="1280">
-      <img src="img/qora2.webp" alt="Qora panel, bo'sh modullar" width="720" height="1280">
-      <img src="img/oq6.webp" alt="Oq panel, bo'sh telefon ushlagich va lotok" width="720" height="1280">
+      <img src="img/bilyard-qora1.webp" alt="Qora panel, bilyard va tennis to'plami" width="720" height="1280">
+      <img src="img/ofis-qora5.webp" alt="Qora panel stolda, ofis to'plami" width="720" height="1280">
+      <img src="img/uy-qora1.webp" alt="Qora panel, uy va dahliz to'plami" width="720" height="1280">
+      <img src="img/uy-oq5.webp" alt="Oq panel stolda, uy to'plami" width="720" height="1280">
     </div>
   </div>
 </section>
@@ -406,9 +406,11 @@ const K=[
   {id:'kofe',n:"Kofe to'plami",d:'Oshxona, kofe burchagi yoki ofis uchun',p:100000,m:[['cup',2],['hook',3],['shelf',1],['box',1]],
    img:{devor:c=>`img/${c}3.webp`,stol:c=>`img/${c}3.webp`}},
   {id:'ofis',n:"Ofis to'plami",d:"Ish stoli: telefon, qog'oz va mayda narsalar",p:140000,m:[['cup',1],['phone',1],['shelf',1],['box',1],['tray',1]],
-   img:{devor:c=>`img/${c}7.webp`,stol:c=>`img/${c}7.webp`},note:"Rasmda to'plamning bir qismi"},
-  {id:'bilyard',n:"Bilyard va tennis to'plami",d:'Klub, sport zali yoki dam olish xonasi uchun',p:110000,m:[['cup',2],['phone',1],['hook',3]]},
-  {id:'uy',n:"Uy va dahliz to'plami",d:'Kalitlar, telefon va kundalik narsalar eshik oldida',p:100000,m:[['phone',1],['hook',4],['shelf',1],['box',1]]}
+   img:{devor:c=>`img/ofis-${c}3.webp`,stol:c=>`img/ofis-${c}7.webp`}},
+  {id:'bilyard',n:"Bilyard va tennis to'plami",d:'Klub, sport zali yoki dam olish xonasi uchun',p:110000,m:[['cup',2],['phone',1],['hook',3]],
+   img:{devor:c=>`img/bilyard-${c}3.webp`,stol:c=>`img/bilyard-${c}7.webp`}},
+  {id:'uy',n:"Uy va dahliz to'plami",d:'Kalitlar, telefon va kundalik narsalar eshik oldida',p:100000,m:[['phone',1],['hook',4],['shelf',1],['box',1]],
+   img:{devor:c=>`img/uy-${c}3.webp`,stol:c=>`img/uy-${c}7.webp`}}
 ];
 const ICON={
   cup:'<path d="M12 16h20v12a10 10 0 0 1-20 0V16Z" fill="#141716"/><path d="M32 19h3a5 5 0 0 1 0 10h-3" stroke="#141716" stroke-width="3" fill="none"/>',
