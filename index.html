@@ -531,9 +531,8 @@ segs('color','color');segs('mount','mount');
 function orderText(){
   const c=calc(),chopar=$('f-deliv').value==='chopar';
   return ["Yangi buyurtma (limonart.uz)",...c.L.map(x=>`• ${x.n}${x.type==='kit'?` (${x.mount==='devor'?'devorga':'stolga'})`:x.type==='plate'?` (${x.key==='devor'?'devorga, +4 mahkamlagich':'stolga, +2 oyoq'})`:''} × ${x.q} = ${fmt(x.sum)}`),
-    c.pack?`• Qadoq (ichki hisob) = ${fmt(c.pack)}, qutilar: ${c.boxes}`:'',
     "Rang: Qora",
-    `Jami: ${fmt(c.total)}`,
+    `Jami: ${fmt(c.total)}${c.pack?' (qadoq bilan)':''}`,
     `Yetkazish: ${chopar?"Chopar Express (xaridor to'laydi)":"Qo'qon ichida, bepul"}`,
     `Manzil: ${$('f-city').value||'-'}`,`Ism: ${$('f-name').value}`,`Telefon: ${$('f-phone').value}`,
     $('f-note').value&&`Izoh: ${$('f-note').value}`].filter(Boolean).join('\n');
