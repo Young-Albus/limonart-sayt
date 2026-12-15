@@ -547,7 +547,7 @@ $('form').addEventListener('submit',async e=>{
   if(!ENDPOINT){location.href=`https://t.me/${TG}?text=${encodeURIComponent(text)}`;return;}
   const btn=$('f-send');btn.disabled=true;btn.textContent='Yuborilmoqda...';
   try{
-    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({text,name:$('f-name').value,phone:$('f-phone').value})});
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({text:text.replace(/^Yangi buyurtma \(limonart\.uz\)\n+/,''),name:$('f-name').value,phone:$('f-phone').value})});
     msg("Rahmat! Buyurtmangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",'ok');
     cart={kits:{},parts:{},plates:{devor:0,stol:0}};renderCart();
     ['f-name','f-phone','f-note','f-city'].forEach(i=>$(i).value='');
