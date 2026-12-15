@@ -326,7 +326,7 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
       <div id="cart"></div>
       <div class="addrow">
         <label><span>Qo'shimcha panel · <span id="platep"></span></span>
-          <select id="c-plate-mount"><option value="devor">Devorga, mahkamlagichlari bilan</option><option value="stol">Stolga, oyoqlari bilan</option></select>
+          <select id="c-plate-mount"><option value="devor">Devorga, mahkamlagichlari bilan</option><option value="stol">Stolga, tayanch oyoqlari bilan</option></select>
         </label>
         <button type="button" class="btn btn-ghost-ink" id="c-plate-add">+ Panel qo'shish</button>
       </div>
@@ -400,7 +400,7 @@ const M={
   shelf:{n:'Uzun tokcha',d:'140 × 35 mm'},
   box:{n:'Kichik quti',d:'35 × 35 mm, mayda buyumlar'},
   tray:{n:'Katta tokcha',d:'140 × 108 mm, chuqur'},
-  foot:{n:"Stol oyog'i",d:'Panelni stolda tik ushlaydi'},
+  foot:{n:'Tayanch oyoq',d:'Panelni stolda tik ushlab turadi, panelga 2 ta'},
   holder:{n:'Devor mahkamlagichi',d:'Panelga 4 ta kerak'}
 };
 const K=[
@@ -457,7 +457,7 @@ function calc(){
     L.push({key,type:'kit',n:k.n,sub:mount==='devor'?'Devorga':'Stolga',q,sum:k.p*q,mount});sum+=k.p*q;kitsN+=q;}
   for(const t in cart.parts){const q=cart.parts[t];if(!q)continue;L.push({key:t,type:'part',n:M[t].n,sub:'',q,sum:P[t]*q});sum+=P[t]*q;parts+=q;}
   for(const m of ['devor','stol']){const q=cart.plates[m];if(!q)continue;
-    L.push({key:m,type:'plate',n:"Qo'shimcha panel 28×28",sub:m==='devor'?"Devorga, mahkamlagichlari bilan":"Stolga, oyoqlari bilan",q,sum:plateUnit(m)*q});sum+=plateUnit(m)*q;plates+=q;}
+    L.push({key:m,type:'plate',n:"Qo'shimcha panel 28×28",sub:m==='devor'?"Devorga, mahkamlagichlari bilan":"Stolga, tayanch oyoqlari bilan",q,sum:plateUnit(m)*q});sum+=plateUnit(m)*q;plates+=q;}
   /* qadoq mijozga alohida ko'rsatilmaydi, detal narxlariga bo'lib qo'shiladi:
      qo'shimcha panellar 20 tagacha bitta qutiga, alohida detallar ~8 tadan bitta qutiga */
   const plateBoxes=Math.ceil(plates/20),partBoxes=Math.ceil(parts/8);
@@ -476,7 +476,7 @@ function renderKits(){
     return `<article class="kit"><div class="pic">${pic}${note?`<span class="note">${note}</span>`:''}</div>
     <div class="body"><div class="top"><div><h3>${k.n}</h3><p>${k.d}</p></div>
     <div class="price"><b>${fmt(k.p).replace(" so'm","")}</b><small>so'm</small></div></div>
-    <ul class="chips">${k.m.map(([t,q])=>`<li>${q>1?q+' × ':''}${M[t].n}</li>`).join('')}<li>Metall panel 28×28</li><li>4 ta devor mahkamlagich yoki 2 ta stol oyog'i</li></ul>
+    <ul class="chips">${k.m.map(([t,q])=>`<li>${q>1?q+' × ':''}${M[t].n}</li>`).join('')}<li>Metall panel 28×28</li><li>4 ta devor mahkamlagich yoki 2 ta tayanch oyoq</li></ul>
     <div class="acts"><select aria-label="${k.n} varianti" data-kmount="${k.id}"><option value="devor"${mt==='devor'?' selected':''}>Devorga</option><option value="stol"${mt==='stol'?' selected':''}>Stolga</option></select>
     <button type="button" class="btn btn-lemon" data-addkit="${k.id}">Savatchaga qo'shish</button></div></div></article>`}).join('');
 }
