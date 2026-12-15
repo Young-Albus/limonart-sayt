@@ -119,7 +119,7 @@ section{padding:88px 0}
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .gal img{flex:none;width:min(300px,72vw);aspect-ratio:9/16;object-fit:cover;border-radius:18px;scroll-snap-align:start}
 .gal-nav{display:flex;gap:8px}
-.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px}
+.gal-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
 
 /* delivery */
 .dark{background:var(--ink);color:var(--paper)}
@@ -305,7 +305,7 @@ footer .copy{width:100%;border-top:1px solid rgba(244,240,230,.1);padding-top:20
     <div class="sec-head">
       <h2 id="h-gal">Yaqindan</h2>
       <p style="color:var(--muted);flex-basis:100%;order:3;margin-top:-8px">Rasmlarni yonga suring</p>
-      <div class="gal-nav"><button type="button" id="prev" aria-label="Oldingi rasm">←</button><button type="button" id="next" aria-label="Keyingi rasm">→</button></div>
+      <div class="gal-nav"><button type="button" id="prev" aria-label="Oldingi rasm"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#141716" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next" aria-label="Keyingi rasm"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="#141716" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
     </div>
     <div class="gal" id="gal" tabindex="0" aria-label="Rasmlar galereyasi">
       <img src="img/kofe-qora1.webp" alt="Qora panel, kofe to'plami" width="720" height="1280">
