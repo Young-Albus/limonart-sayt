@@ -242,7 +242,7 @@ function render(){
   s+=`<g stroke="${dc}" stroke-width="${t/10}" fill="none"><path d="M0 ${H+pad*.45}H${W}M0 ${H+pad*.3}v${pad*.3}M${W} ${H+pad*.3}v${pad*.3}"/><path d="M${W+pad*.45} 0V${H}M${W+pad*.3} 0h${pad*.3}M${W+pad*.3} ${H}h${pad*.3}"/></g>`;
   s+=`<text x="${W/2}" y="${H+pad*.45+t*1.2}" font-size="${t}" text-anchor="middle" fill="${dc}" font-family="Manrope">${W} mm</text>`;
   s+=`<text x="${W+pad*.45+t*1.1}" y="${H/2}" font-size="${t}" text-anchor="middle" fill="${dc}" font-family="Manrope" transform="rotate(90 ${W+pad*.45+t*1.1} ${H/2})">${H} mm</text>`;
-  const C=S.c==='qora'?{back:'#161817',front:'#2e3230',edge:'#050606',win:fill}:{back:'#e7e3d9',front:'#ffffff',edge:'#a9a392',win:fill};
+  const C=S.c==='qora'?{back:'#1a1c1b',front:'#363b39',edge:'#5d625f',win:fill}:{back:'#e7e3d9',front:'#ffffff',edge:'#a9a392',win:fill};
   const sc=Math.max(1,Math.max(W,H)/280);
   S.items.forEach((it,i)=>{const d=MODS[it.k];it.x=Math.min(Math.max(0,it.x),Math.max(0,W-d.w));it.y=Math.min(Math.max(0,it.y),Math.max(0,H-d.h));
     s+=`<g class="svgmod" data-i="${i}" transform="translate(${it.x} ${it.y})" filter="url(#msh)" style="cursor:grab">${modSVG(it.k,C)}`+
